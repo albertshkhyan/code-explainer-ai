@@ -22,9 +22,9 @@ export function Panel({
 
   return (
     <section
-      className={`flex flex-col rounded-lg border border-white/10 bg-white/5 p-4 ${className ?? ''}`}
+      className={`flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-white/10 bg-white/5 p-4 ${className ?? ''}`}
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-3 flex shrink-0 items-center justify-between gap-3">
         <h2 className="text-sm font-medium text-slate-200">{title}</h2>
         <span
           className={`rounded-full px-2 py-0.5 text-xs ${badgeClasses}`}

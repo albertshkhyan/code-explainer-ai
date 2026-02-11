@@ -37,9 +37,9 @@ export function ExplainPage(): ReactElement {
 
   return (
     <ExplainLayout>
-      <div className="grid flex-1 grid-cols-1 gap-4 lg:gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <Panel title="Code" badgeLabel="Input">
-          <div className="flex flex-col gap-4">
+      <div className="grid h-full min-h-0 flex-1 grid-cols-1 gap-4 lg:gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <Panel title="Code" badgeLabel="Input" className="min-h-0">
+          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
             <CodeEditor
               value={code}
               language="typescript"
@@ -49,6 +49,7 @@ export function ExplainPage(): ReactElement {
               language={language}
               level={level}
               focus={focus}
+              isProcessing={explainState.status === 'processing'}
               onLanguageChange={setLanguage}
               onLevelChange={setLevel}
               onFocusChange={setFocus}
@@ -61,7 +62,7 @@ export function ExplainPage(): ReactElement {
           title="Result"
           badgeLabel="Output"
           badgeTone="accent"
-          className="mt-4 md:mt-0"
+          className="mt-4 min-h-0 md:mt-0"
         >
           <ResultPanel explainState={explainState} />
         </Panel>

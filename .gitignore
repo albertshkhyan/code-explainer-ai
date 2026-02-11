@@ -1,11 +1,16 @@
 # Dependencies
 node_modules
+.pnpm-store
 
 # Build outputs
 dist
 dist-ssr
 build
 *.local
+
+# Tool caches (safe to delete, recreated on next run)
+.vite
+*.tsbuildinfo
 
 # Logs
 logs

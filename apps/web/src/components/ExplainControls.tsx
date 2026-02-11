@@ -35,6 +35,7 @@ type ExplainControlsProps = {
   readonly language: string;
   readonly level: string;
   readonly focus: string;
+  readonly isProcessing?: boolean;
   readonly onLanguageChange: (value: string) => void;
   readonly onLevelChange: (value: string) => void;
   readonly onFocusChange: (value: string) => void;
@@ -45,6 +46,7 @@ export function ExplainControls({
   language,
   level,
   focus,
+  isProcessing = false,
   onLanguageChange,
   onLevelChange,
   onFocusChange,
@@ -75,9 +77,10 @@ export function ExplainControls({
       <button
         type="button"
         onClick={onExplain}
-        className="w-full rounded-md bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-[#0F1115]"
+        disabled={isProcessing}
+        className="w-full rounded-md bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-[#0F1115] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-blue-600"
       >
-        Explain Code
+        {isProcessing ? 'Explaining…' : 'Explain Code'}
       </button>
     </div>
   );

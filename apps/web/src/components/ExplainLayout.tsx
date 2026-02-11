@@ -7,15 +7,15 @@ type ExplainLayoutProps = {
 
 export function ExplainLayout({ children }: ExplainLayoutProps): ReactElement {
   return (
-    <div className="min-h-screen bg-[#0F1115] text-slate-100">
-      <header className="border-b border-white/10 px-8 py-4">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
+    <div className="flex min-h-screen flex-col bg-[#0F1115] text-slate-100">
+      <header className="shrink-0 border-b border-white/10 px-6 py-4">
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-6">
             <Link
               to="/"
               className="text-lg font-semibold tracking-tight text-slate-100 hover:text-white"
             >
-              Code Explainer
+              Code Explainer AI
             </Link>
             <Link
               to="/health"
@@ -30,7 +30,7 @@ export function ExplainLayout({ children }: ExplainLayoutProps): ReactElement {
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-6xl flex-1 flex-col px-8 py-6">
+      <main className="min-h-0 flex-1 flex flex-col px-4 py-4 md:px-6 md:py-6">
         {children}
       </main>
     </div>
